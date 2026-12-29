@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis T16 · Частота опроса</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#162f3a;font:14px/1.45 system-ui,sans-serif}
+header{background:#123544;color:white}main,.box{width:min(1200px,95vw);margin:auto}header .box{padding:21px 0}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.7px;line-height:1.2;margin:5px 0 0}b{letter-spacing:.1px}
+.eyebrow{letter-spacing:1.85px;font-weight:650;font-size:12px;color:#8ce4ca}
+.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+input,select,button{color:inherit;font:inherit;background:white;border-radius:8px;border:1px solid #c6d6dc;padding:8px 11px}
+button{cursor:pointer;font-weight:570}button:hover{background:#e2f6f1}button[aria-pressed=true]{background:#087567;color:white;border-color:#087567}
+#save{background:#7cedc9;color:#113e41;border:none;padding:11px 17px}#save:disabled{opacity:.45}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:11px}
+.stats div,.card{border:1px solid #dfe7ea;border-radius:12px;background:white;padding:13px 17px}
+.stats span{color:#486371}.stats strong{font-size:24px;color:#006c5f;display:block;font-variant-numeric:tabular-nums}
+.stats div:last-child strong{color:#624e9a}p{color:#46616f;margin:13px 0;font-size:13px}
+.scroll{overflow:auto;max-height:66vh;margin:12px -4px 0}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #e6ecef;padding:7px 8px;text-align:left}th{position:sticky;top:0;background:#e8f1f3;z-index:2;color:#435d6b;font-size:12px}
+td small{display:block;color:#56707b;font-size:11px;white-space:normal;max-width:380px}td code{font:13px ui-monospace,monospace;color:#415a68}
+td:nth-child(n+5),th:nth-child(n+5){text-align:right}
+input[type=checkbox]{accent-color:#048474;width:17px;height:17px}input[type=number]{width:92px;text-align:right}td input,td select{padding:6px}
+td select{font-weight:bold;font-size:13px}td select[data-p="1"]{color:#007667;background:#def6eb}td select[data-p="2"]{color:#18598c;background:#e9f4fe}td select[data-p="3"]{color:#624594;background:#f3eefb}
+tr.off td:not(:first-child){opacity:.42}tr:hover td{background:#f4faf9}input:invalid{color:#a5360a;border-color:#de7643}
+div.meter{height:5px;border-radius:4px;background:#deeeeb;min-width:78px;margin:4px 0}
+div.meter i{height:100%;display:block;background:#0b8d7a;border-radius:4px}.hot{color:#b44110;font-weight:bold}
+#msg{color:#006950;min-height:20px;margin-top:8px}#msg.bad{color:#a1391b}small.note{display:block;color:#56707b;padding-bottom:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #098575}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:9px 13px}.stats strong{font-size:20px}.card{padding:12px}nav button{font-size:13px;padding:7px}td small{max-width:210px}td,th{padding:6px}.row{gap:12px}.scroll{max-height:62vh}header .box{padding:15px 0}}
+</style>
+<header><div class="box row"><div><div class="eyebrow">AXIS　 /　 T16　 /　 ZVW30</div><h1>Расписание опроса</h1></div><button id="save">Скачать schedule.csv ↓</button></div></header>
+<main>
+<div class="stats">
+<div><span>Активных групп</span><strong id="active"></strong></div>
+<div><span>Параметров</span><strong id="fields"></strong></div>
+<div><span>Запросов в секунду</span><strong id="rate"></strong></div>
+<div><span>Бюджет на запрос</span><strong id="budget"></strong></div>
+</div>
+<section class="card">
+<div class="row"><nav><button data-preset="stock">Основной</button><button data-preset="battery">Батарея</button><button data-preset="quick">Быстрые 6</button><button data-preset="listen">Только CAN</button></nav>
+<nav><button id="import">Открыть schedule.csv</button><button id="stats">Сверить timing.csv</button><input id="file" type="file" accept=".csv" hidden></nav></div>
+<p>Один запрос возвращает все поля строки. P1 — наивысший приоритет. Период отсчитывается от предыдущего запуска в миллисекундах. Суммарная частота показывает желаемую нагрузку. В бюджет входят ожидание ответа и пауза.</p>
+<div class="scroll"><table><thead><tr><th>Вкл.</th><th>Блок / запрос</th><th>Группа и поля</th><th>Приоритет</th><th>Период, мс</th><th>Цель, Гц</th><th>Медиана, мс</th><th>P95, мс</th></tr></thead><tbody id="grid"></tbody></table></div>
+<div role="status" id="msg"></div>
+</section>
+<p>Замени файл schedule.csv рядом с регистратором и запусти второй CMD заново. Для записи без диагностических запросов запускай первый CMD. Окно работает локально без подключения к адаптеру.</p>
+<small class="note">После поездки открой timing.csv из папки сеанса. Справа появятся интервалы между успешными ответами. Оранжевый цвет означает интервал более 120% выбранного периода. Пустое поле указывает, что данных для расчёта недостаточно.</small>
+</main>
+<script>
+const groups=[{"header": "0x7E2", "mode_pid": "2101", "enabled": "1", "priority": "1", "period_ms": "200", "signals": "RPM SPD ECT PED SOC PED2 TPS MAP LOAD IAT TEMP AUXV SOC_RAW"}, {"header": "0x7E0", "mode_pid": "2149", "enabled": "1", "priority": "1", "period_ms": "200", "signals": "REQ TGT TRQ WARM STOPFC FLAGS REQ_RAW TGT_RAW"}, {"header": "0x7E2", "mode_pid": "2198", "enabled": "1", "priority": "1", "period_ms": "200", "signals": "IB LIMC LIMD SDEL SIG SHI SLO IB_RAW C_RAW D_RAW"}, {"header": "0x7E2", "mode_pid": "2174", "enabled": "1", "priority": "2", "period_ms": "300", "signals": "VL VH BCU BCL GATE"}, {"header": "0x7E2", "mode_pid": "2168", "enabled": "1", "priority": "2", "period_ms": "400", "signals": "MG2EX MG2T MG2MODE"}, {"header": "0x7E2", "mode_pid": "2187", "enabled": "1", "priority": "4", "period_ms": "2000", "signals": "TB1 TB2 TB3 TBIN"}, {"header": "0x7E2", "mode_pid": "2162", "enabled": "1", "priority": "2", "period_ms": "400", "signals": "MG2RPM MG2C"}, {"header": "0x7E2", "mode_pid": "2161", "enabled": "1", "priority": "2", "period_ms": "600", "signals": "MG1RPM MG1C"}, {"header": "0x7E2", "mode_pid": "2167", "enabled": "1", "priority": "2", "period_ms": "600", "signals": "MG1EX MG1T MG1MODE"}, {"header": "0x7E2", "mode_pid": "2141", "enabled": "1", "priority": "2", "period_ms": "500", "signals": "SH1 SH2 SL1 SL2"}, {"header": "0x7E2", "mode_pid": "217D", "enabled": "1", "priority": "3", "period_ms": "1000", "signals": "BOOST FREQ ACW"}, {"header": "0x7B0", "mode_pid": "2158", "enabled": "1", "priority": "3", "period_ms": "1000", "signals": "REGEN"}, {"header": "0x7B0", "mode_pid": "2107", "enabled": "1", "priority": "3", "period_ms": "750", "signals": "WCP"}, {"header": "0x7E2", "mode_pid": "2181", "enabled": "1", "priority": "4", "period_ms": "3000", "signals": "VB V01 V02 V03 V04 V05 V06 V07 V08 V09 V10 V11 V12 V13 V14"}];
+const title=['Обороты, педаль, SOC','Цель ДВС и флаги','Ток и лимиты ВВБ','Преобразователь','Момент MG2','Температуры ВВБ','Обороты MG2','Обороты MG1','Момент MG1','Датчики рычага','Boost и кондиционер','Рекуперация','Сигнал давления','Напряжение блоков'];
+const $=id=>document.getElementById(id), txt=(id,v)=>$(id).textContent=v, fmt=(n,d=1)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const id=x=>x.header.slice(2)+'/'+x.mode_pid;
+let timing={},action='';
+const tr=groups.map((g,i)=>{
+ let r=document.createElement('tr');
+ r.innerHTML='<td><input type="checkbox" aria-label="Включить '+title[i]+'"></td><td><code>'+id(g)+'</code></td><td><b>'+title[i]+'</b><small>'+g.signals+'</small></td><td><select aria-label="Приоритет '+title[i]+'">'+[1,2,3,4].map(v=>'<option value="'+v+'">P'+v+'</option>').join('')+'</select></td><td><input type="number" step="1" min="20" max="3600000" required aria-label="Период '+title[i]+'"></td><td><span></span><div class="meter"><i></i></div></td><td>—</td><td>—</td>';
+ $('grid').appendChild(r);let [en,pr,ms]=r.querySelectorAll('input,select');return {r,en,pr,ms}
+});
+function info(s,bad=false){txt('msg',s);$('msg').className=bad?'bad':''}
+function refresh(preset=''){
+ let count=0,n=0,hz=0,ok=true;
+ document.querySelectorAll('[data-preset]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.preset===preset)));
+ tr.forEach(({r,en,pr,ms},i)=>{
+   const g=groups[i],on=en.checked,v=+ms.value,valid=ms.checkValidity(),f=valid&&on?1000/v:0;
+   r.classList.toggle('off',!on);pr.dataset.p=pr.value;ok=ok&&valid;
+   if(on){count++;n+=g.signals.split(' ').length;hz+=f}
+   r.querySelector('span').textContent=fmt(f,2);r.querySelector('i').style.width=Math.min(100,f*15)+'%';
+   ['response_median_ms','response_p95_ms'].forEach((k,j)=>{
+    let x=(timing[id(g)]||{})[k],c=r.cells[6+j];c.textContent=x&&isFinite(+x)?fmt(+x):'—';c.className=on&&+x>1.2*v?'hot':'';
+   })
+ });
+ txt('active',count+' / 14');txt('fields',n);txt('rate',fmt(hz,2));txt('budget',hz?fmt(1000/hz)+' мс':'—');$('save').disabled=!ok;
+ info(!ok?'Введи целый период от 20 до 3 600 000 мс.':!count?'Опрос отключён. Фон продолжит записываться.':hz>55?'Высокая нагрузка. После записи проверь интервалы в timing.csv.':'Настройки готовы к сохранению.', !ok||hz>55)
+}
+function set(rows,preset){
+ tr.forEach(({en,pr,ms},i)=>{let g=rows[i];en.checked=+g.enabled===1;pr.value=g.priority;ms.value=g.period_ms});refresh(preset)
+}
+function choose(k){
+ let a=groups.map(x=>({...x}));
+ if(k==='listen')a.forEach(x=>x.enabled=0);
+ if(k==='quick')a.forEach((g,i)=>{g.enabled=i<6?1:0;g.period_ms=[150,150,150,250,250,2000][i]||g.period_ms});
+ if(k==='battery')a.forEach((g,i)=>{g.enabled=[0,1,2,3,4,5,6,9,10,13].includes(i)?1:0;if(i===5){g.period_ms=750;g.priority=2}if(i===13){g.period_ms=1200;g.priority=3}});
+ set(a,k)
+}
+$('grid').oninput=()=>refresh();
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>choose(b.dataset.preset));
+$('save').onclick=()=>{
+ const lines=['header,mode_pid,enabled,priority,period_ms,signals',...groups.map((g,i)=>[g.header,g.mode_pid,+tr[i].en.checked,tr[i].pr.value,+tr[i].ms.value,g.signals].join(','))];
+ const href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));let link=document.createElement('a');link.href=href;link.download='schedule.csv';link.click();setTimeout(()=>URL.revokeObjectURL(href),3000);
+ info('Файл подготовлен. Замени им schedule.csv в папке T16 перед следующим запуском.')
+};
+for(let k of ['import','stats'])$(k).onclick=()=>{action=k;$('file').value='';$('file').click()};
+$('file').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>100000)throw Error('Слишком большой файл.');
+  let [head,...lines]=(await f.text()).trim().replace(/^\uFEFF/,'').split(/\r?\n/),sep=head.includes(';')?';':',',keys=head.split(sep);
+  let rows=lines.filter(Boolean).map(s=>Object.fromEntries(s.split(sep).map((v,i)=>[keys[i],v.trim()])));
+  if(action==='stats'){
+   if(!keys.includes('response_median_ms')||!rows.some(x=>groups.some(g=>id(g)===x.group)))throw Error('Выбери timing.csv из T16.');
+   timing=Object.fromEntries(rows.map(x=>[x.group,x]));refresh();info('Загружены фактические интервалы из timing.csv.');return
+  }
+  let match=groups.map(g=>rows.find(r=>parseInt(r.header,16)===parseInt(g.header,16)&&g.mode_pid===r.mode_pid?.toUpperCase()));
+  if(rows.length!==14||match.some(r=>!r||!/^([01])$/.test(r.enabled)||!/^([1-4])$/.test(r.priority)||!/^\d+$/.test(r.period_ms)||+r.period_ms<20||+r.period_ms>3600000))throw Error('Нужен schedule.csv с 14 группами T14.');
+  set(match,'');info('Расписание загружено.')
+ }catch(err){info(err.message,true)}
+};
+choose('stock')
+</script></html>

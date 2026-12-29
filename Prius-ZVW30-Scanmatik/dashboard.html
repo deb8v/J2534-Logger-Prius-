@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS T16 · Prius ZVW30</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--base:#0a1016;--panel:#111a23;--line:#25323e;--dim:#92a7b9;--ink:#edf5fc;--mint:#43e0b0;--blue:#6cbafa;--sun:#ffbf69;--iris:#baa4fc;--hot:#ff8088;font:clamp(12.5px,min(.95vw,1.54vh),28px)/1.34 "Segoe UI","Open Sans",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button,select{padding:.49rem .86rem;border:1px solid var(--line);border-radius:.45rem;background:#182531;font-weight:600;cursor:pointer;white-space:nowrap}button:hover,select:hover{background:#233544;border-color:#516372}button:disabled{opacity:.45;cursor:default}input{background:#0b141c;padding:.57rem .8rem;border:1px solid var(--line);border-radius:.46rem}input[type=range]{accent-color:var(--mint);padding:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}h1,h2,h3,p{margin:0}b,strong{font-weight:620}small,.dim{color:var(--dim)}small{font-size:.87rem}h2{font-size:1.13rem;letter-spacing:-.02em}h3{font-size:1rem}code,kbd,.mono{font-family:Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}kbd{border-radius:.3rem;color:#c5d6e5;background:#0d151e;padding:.1rem .35rem;font-size:.88em}button kbd{margin-right:.45rem}[hidden]{display:none!important}.good{color:var(--mint)}.warn{color:var(--sun)}.bad{color:var(--hot)}.blue{color:var(--blue)}.iris{color:var(--iris)}
+.flex,header,nav,.topline,.panelhead,.line,.status,.actions{display:flex;align-items:center;gap:.8rem}header,.panelhead,.between,.line,.topline,.actions{justify-content:space-between}.wrap{flex-wrap:wrap}
+header{height:4.7rem;border-bottom:1px solid var(--line);background:#0d151d;padding:0 1.55vw;gap:1.05rem}
+.logo{display:flex;align-items:center;gap:.69rem;font-size:1.38rem;letter-spacing:.09em;font-weight:750}.logo svg{width:2.08rem;height:2.08rem}.logo i{color:var(--mint);font-size:.78rem;letter-spacing:.05em;font-style:normal;padding:.14rem .34rem;border:1px solid #2d5a50;border-radius:.32rem}.model{padding:.3rem 0 .3rem 1rem;border-left:1px solid var(--line);color:#bacbdb;font-size:.91rem}
+nav{gap:.15rem;align-self:stretch}nav button{height:100%;border:0;border-bottom:2px solid transparent;color:var(--dim);border-radius:0;background:transparent;padding-inline:1.12rem}nav button.active{border-bottom-color:var(--mint);color:var(--mint);background:linear-gradient(transparent,#122b2b)}.chip{display:inline-flex;align-items:center;gap:.51rem;font-size:.86rem;letter-spacing:.02em;border:1px solid #2a534c;color:var(--mint);background:#102e2a;padding:.37rem .67rem;border-radius:.4rem;font-weight:650;white-space:nowrap}
+.chip:before{content:"";width:.47rem;height:.47rem;border-radius:50%;background:currentColor}.chip.demo{color:var(--sun);border-color:#5a452c;background:#2c231b}.chip.pass{color:var(--blue);border-color:#274964;background:#142739}.chip.dead{color:var(--hot);background:#301e25;border-color:#773745}
+#clock{font-size:1.26rem;color:#d4e5ef}.icon{padding:.45rem .67rem;display:flex;align-items:center;justify-content:center}.icon svg{width:1.22rem;height:1.22rem}.primary{background:var(--mint);color:#04211b;border-color:var(--mint)}.primary:hover{background:#82f6d5}
+main{width:96.9vw;margin:0 auto 1rem}.topline{min-height:3.85rem;padding:.64rem 0;gap:.9rem}.status{gap:1.35rem;font-size:.93rem;white-space:nowrap}.status span{color:var(--dim)}.status b{margin-left:.32rem;color:var(--ink)}.status b.warn{color:var(--sun)}.status b.bad{color:var(--hot)}
+.segment{background:#0c141c;padding:.15rem;display:flex;border:1px solid var(--line);border-radius:.47rem}.segment button{background:transparent;padding:.34rem .72rem;border:none;border-radius:.31rem;color:var(--dim);font-size:.9rem}.segment button.active{background:#233545;color:#e3f3ff}
+.grid,.tiles,.stack{display:grid;gap:.92rem}.grid{grid-template-columns:1.33fr 1fr}.tiles{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:.92rem}.box{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1.05rem 1.24rem;overflow:hidden}
+.tile{position:relative;padding:.92rem 1.07rem .91rem;display:flex;flex-direction:column;justify-content:space-between;gap:.18rem;min-height:8.45rem}.tile:after{content:'';position:absolute;left:0;top:17%;width:3px;height:66%;background:var(--accent);border-radius:0 5px 5px 0}.tile>span{display:flex;gap:.3rem;justify-content:space-between;font-size:1rem;color:#b9cbda;font-weight:550;white-space:nowrap}.tile span code{font-size:.8rem;color:var(--dim);padding-top:.18rem}.tile strong{font-size:2.7rem;line-height:1.25;color:var(--accent);font-weight:640;letter-spacing:-.035em;white-space:nowrap}.tile strong.word{font-size:2.18rem;line-height:1.54}.tile strong i{font-style:normal;font-size:1.05rem;font-weight:500;letter-spacing:normal;color:var(--dim);margin-left:.45rem}.tile small{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panelhead{min-height:1.9rem;margin-bottom:.6rem;gap:.5rem}.panelhead .flex{gap:1.1rem}.legend{display:inline-flex;align-items:center;gap:.41rem;font-size:.9rem;color:#c0d0dd;white-space:nowrap}.legend i{width:1.12rem;height:0;border-top:solid .17rem var(--c)}.legend i.dash{border-top-style:dashed}
+.chart{display:flex;flex-direction:column}.plot{position:relative;flex:1;min-height:8.25rem}.plot canvas{position:absolute;width:100%;height:100%;top:0;left:0}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.92rem;margin-top:.4rem}.foot span{color:var(--dim)}.foot b{margin-left:.3rem;color:var(--ink)}.stack{grid-template-rows:1fr 1fr;min-width:0}.board{min-height:max(36.7rem,calc(100vh - 24.55rem))}.board>.stack{min-height:inherit}.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:center}.kstat{font-size:.87rem;color:var(--dim)}.kstat b{display:block;color:var(--ink);font-size:1.35rem;margin-top:.13rem}.pill{font-size:.85rem;padding:.27rem .54rem;border-radius:.4rem;color:var(--mint);background:#15302d}.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.3rem;flex:1;min-height:5rem;margin:.75rem 0 .3rem}.bar{text-align:center;display:flex;flex-direction:column;gap:.18rem;min-width:0;position:relative;cursor:default}.bar em{font-size:.77rem;font-style:normal;color:var(--dim)}.bar small{font-size:.76rem;letter-spacing:-.025em;color:#c9d9e8}.bar>div{flex:1;text-align:center;display:flex;background:#1a2936;border-radius:.24rem;overflow:hidden;align-items:end}.bar i{display:block;width:100%;background:#387d84;border-radius:.24rem .24rem 0 0}.bar.min i{background:var(--sun)}.bar.max i{background:var(--mint)}.bar.min small{color:var(--sun)}.bar.max small{color:var(--mint)}
+.motor{display:grid;grid-template-columns:.75fr 1.25fr 1fr 1fr .87fr;align-items:center;gap:.4rem}.motor>div{padding:.5rem 0;font-size:1.13rem;border-bottom:1px solid var(--line);text-align:right}.motor>div:nth-child(5n+1){text-align:left;font-weight:650}.motor>div:nth-child(-n+5){font-size:.83rem;color:var(--dim);font-weight:500;padding:.25rem 0 .52rem}.motor b{font-size:1.24rem}.evstat{display:grid;grid-template-columns:repeat(4,1fr);gap:.57rem;margin:.9rem 0 .4rem}.evstat>div{border:1px solid var(--line);border-radius:.46rem;padding:.45rem .61rem}.evstat b{font-size:1.08rem}.actions{margin-top:.92rem;padding:.82rem 1.08rem;flex-wrap:wrap;gap:.66rem}.actions .flex{gap:.5rem}.actions button{font-size:.91rem}.actions #recent{font-size:.94rem}.toast{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);background:#19423b;border:1px solid var(--mint);color:#e4fffa;font-weight:600;border-radius:.6rem;padding:.8rem 1.4rem;z-index:10;box-shadow:0 10px 24px #0005}
+#reviewBar{flex-wrap:wrap;padding:.65rem .85rem;margin-bottom:.92rem;gap:.68rem}#reviewBar input{min-width:15rem;flex:1}#reviewBar button {font-size:.92rem}
+aside.stack{grid-template-rows:auto minmax(13rem,1fr)}.info{font-size:.95rem;color:var(--dim);line-height:1.48}.line{padding:.65rem 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.line code{color:var(--blue)}.line b{font-weight:560}
+.list{overflow:auto;min-height:0;max-height:21rem}.list .line{display:grid;grid-template-columns:5rem 1fr auto;font-size:.98rem}.list .line:first-child b{color:var(--mint)}.tools{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}.allgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.82rem}.pidhead{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.3rem;padding-bottom:.6rem}.pidhead code{font-size:1.14rem}.allgroups .line{display:grid;grid-template-columns:4.75rem minmax(0,1fr) auto;gap:.7rem;padding:.39rem 0;font-size:.91rem}.allgroups .line b{font-size:1.04rem;white-space:nowrap}.desc{color:var(--dim)}.scroll{overflow:auto;max-height:calc(100vh - 22rem);min-height:15rem}table{width:100%;border-spacing:0;border-collapse:separate;white-space:nowrap}th{position:sticky;top:0;background:#1b2a37;color:#b6cadd;text-align:left;font-size:.91rem;font-weight:550;z-index:1}td,th{padding:.53rem .8rem}td{border-bottom:1px solid var(--line)}td:last-child{white-space:normal}tbody tr:hover{background:#192b37}td code span{padding:.15rem .22rem;border-radius:.18rem}.diff{background:#553e1d;color:#ffcf80}.stale{opacity:.47}
+#alert{padding:.75rem;background:#3c2228;color:#ffd9df;text-align:center;font-weight:600}#tip{position:absolute;z-index:3;background:#061016ef;border:1px solid #365064;padding:.6rem .87rem;border-radius:.52rem;color:#d8e6f4;pointer-events:none;white-space:nowrap;font-size:.9rem}
+@media(min-aspect-ratio:19/10){.board{min-height:36rem}}
+@media(max-width:1250px){.status{gap:.8rem}.model,.tile span code{display:none}.tile strong{font-size:2.4rem}.box{padding:.88rem}.actions button{padding-inline:.6rem}.grid{grid-template-columns:1.22fr 1fr}.legend{font-size:.82rem}.evstat>div{padding:.35rem}.allgroups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){header{flex-wrap:wrap;height:auto;padding:.66rem 2vw;gap:.5rem}nav{width:100%;order:3}nav button{padding:.6rem .72rem}.topline,.status{flex-wrap:wrap}.tiles{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.plot{min-height:12rem}.stack{min-height:0!important}.board{min-height:0}.line{font-size:1rem}.model{display:none}.actions .flex{flex-wrap:wrap}.box{padding:1rem}.allgroups{grid-template-columns:1fr}}
+@media(max-width:560px){.logo{font-size:1.07rem;gap:.32rem}.logo svg{width:1.55rem}.logo i{font-size:.7rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.tile{min-height:7.5rem}.tile strong{font-size:2rem}.tile strong.word{font-size:1.85rem}.tile strong i{font-size:.84rem}.tile small{font-size:.81rem}#clock{font-size:1rem}.status{gap:.6rem}nav button{font-size:.91rem;flex:1;padding:.55rem .36rem}.panelhead{flex-wrap:wrap}.panelhead .flex{gap:.5rem}.bars{gap:.15rem}.bar small{font-size:.55rem}.tools{flex-wrap:wrap;gap:.75rem}.box{padding:.8rem}.foot{font-size:.84rem}.evstat{grid-template-columns:repeat(2,1fr)}#full{display:none}}
+
+.bar>div{align-items:flex-end}
+.status,.logo,.legend,.panelhead .flex,header>.flex,.topline>.flex,#reviewBar,#actions{column-gap:0}
+.status>span+span{margin-left:1.04rem}.logo svg{margin-right:.5rem}.logo i{margin-left:.5rem}
+header>.flex>*+*,.topline>.flex>*+*,#reviewBar>*+*{margin-left:.75rem}
+.legend+.legend{margin-left:1.05rem}.legend i{margin-right:.37rem}#actions>*+*{margin-left:.45rem}
+.chip{column-gap:0}.chip:before{margin-right:.46rem}
+.review .actions{display:none}.review .board{min-height:max(33rem,calc(100vh - 25.8rem))}
+.review .list{max-height:14rem}.review .line{padding:.49rem 0}
+.list .line{border-bottom-color:#1d2b37}.line small{padding-right:.4rem}
+@media(min-width:981px){#listenRight{grid-template-rows:auto minmax(0,1fr)}#listenRight .list{max-height:15rem;scrollbar-color:#445668 #172532;scrollbar-width:thin}
+#listenRight .list::-webkit-scrollbar{width:7px}#listenRight .list::-webkit-scrollbar-thumb{background:#405669;border-radius:4px}#listenRight .list::-webkit-scrollbar-track{background:#172532}
+#listenRight .list .line{padding:.47rem 0}.actions button{padding-inline:.62rem}.status{font-size:.89rem}
+}
+@media(max-width:1340px){.status>span+span{margin-left:.8rem}#actions>*+*{margin-left:.28rem}.actions button{padding-inline:.45rem}}
+@media(min-width:981px) and (max-height:810px){:root{font-size:clamp(11px,1.51vh,12.5px)}}
+@media(max-width:980px){.review .board{min-height:0}.status>span+span{margin-left:.4rem}.status{column-gap:.22rem}.status,.topline{font-size:.89rem}}
+@media(max-width:560px){header>.flex>*+*{margin-left:.28rem}.legend+.legend{margin-left:.5rem}#actions>*+*{margin-left:.16rem}}
+</style></head>
+<body><header>
+<div class="flex"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#52e3b5" stroke-width="3.3" stroke-linejoin="round"><path d="M2 25 15 4 29 25H18L13 16 7 25Z"/><path d="M18 16 21 21" stroke="#e0fff3"/></svg>AXIS<i>T16</i></div><b class="model">PRIUS · ZVW30</b></div>
+<nav id="tabs"><button data-tab="ride">Гибрид</button><button data-tab="listen">Сигналы CAN</button><button data-tab="pid">Все PID</button><button data-tab="raw">Поток CAN</button></nav>
+<div class="flex"><span class="chip demo" id="badge">ЗАПУСК</span><b class="mono" id="clock">00:00:00</b><button class="icon" id="full" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+</header><div hidden id="alert"></div>
+<main>
+<div class="topline"><div id="status" class="status"></div><div class="flex">
+<div id="span" class="segment"><button data-sec="30">30 с</button><button class="active" data-sec="60">60 с</button><button data-sec="120">120 с</button></div>
+<button id="hold" title="Остановить только графики">❚❚ Пауза экрана</button></div></div>
+<div class="box flex" hidden id="reviewBar"><b>Стоянка</b><button id="play">▷ Пуск</button><input id="seek" type="range" min="0" max="644.2" step="0.1" value="575.1" aria-label="Время записи"><select id="jump" aria-label="Перейти к событию"><option value="">Эпизоды</option><option value="319">Автозапуск</option><option value="383">Переход в READY</option><option value="444">POWER / ECO</option><option value="481">D / B</option><option value="537">Климат</option><option value="575">Установка 30 °C</option><option value="643">Режимы в D</option></select><button id="goDemo">Приборы · демо</button></div>
+<section id="dash">
+<div id="tiles" class="tiles"></div>
+<div class="grid board"><div class="stack">
+<div class="box chart"><div class="panelhead" id="head1"></div><div class="plot"><canvas id="chart1"></canvas></div><div id="foot1" class="foot"></div></div>
+<div class="box chart"><div class="panelhead" id="head2"></div><div class="plot"><canvas id="chart2"></canvas></div><div id="foot2" class="foot"></div></div>
+</div>
+<div class="stack" id="driveRight"><div class="box chart" id="battery"></div><div class="box chart" id="motors"></div></div>
+<aside class="stack" id="listenRight" hidden><div class="box" id="obs"></div><div class="box"><div class="panelhead"><h2>События сеанса</h2><small id="mcount"></small></div><div id="marklist" class="list"></div></div></aside>
+</div></section>
+<section hidden id="params"><div class="tools"><h2>Параметры опроса</h2><input placeholder="Найти PID или группу" id="findpid"></div><div class="allgroups" id="groups"></div></section>
+<section hidden id="frames" class="box"><div class="tools"><h2>Фоновые кадры</h2><div class="flex wrap"><input id="findcan" placeholder="ID или текст"><select id="sort"><option value="0">По ID</option><option value="1">По частоте</option><option value="2">По времени</option></select></div></div><div class="scroll"><table><thead><tr><th>ID</th><th>Данные · HEX</th><th>Гц</th><th>Возраст</th><th>Кадров</th><th>Расшифровка</th></tr></thead><tbody id="canrows"></tbody></table></div></section>
+<div class="box actions"><div id="actions" class="flex wrap"></div><div id="recent" class="dim"></div><button hidden id="stop" class="bad">Завершить запись</button></div>
+</main><div id="tip" hidden></div><div id="toast" class="toast" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const archive=/*DATA*/null;
+const config=/*CONFIG*/[{"k":"7E2/2101","p":1,"ms":200,"items":[["RPM","Обороты ДВС","rpm"],["SPD","Скорость","km/h"],["ECT","Температура ОЖ","C"],["PED","Датчик педали 1 без вычитания нуля","%"],["SOC","Заряд по данным HV ECU","%"],["PED2","Датчик педали 2","%"],["TPS","Дроссель по HV ECU","%"],["MAP","Абсолютное давление во впуске","kPa"],["LOAD","Расчётная нагрузка","%"],["IAT","Температура впуска","C"],["TEMP","Наружная температура","C"],["AUXV","Бортовое напряжение","V"],["SOC_RAW","SOC — исходный байт V","raw"]]},{"k":"7E0/2149","p":1,"ms":200,"items":[["REQ","Запрос мощности ДВС по T12","kW"],["TGT","Целевые обороты ДВС по T12","rpm"],["TRQ","Момент ДВС по ЭБУ","Nm"],["WARM","Запрос прогрева — гипотеза T12","bit"],["STOPFC","Отсечка по запросу остановки — гипотеза T12","bit"],["FLAGS","Байт L флагов ДВС","code"],["REQ_RAW","Запрос — исходное слово AB","raw"],["TGT_RAW","Цель оборотов — исходный байт C","raw"]]},{"k":"7E2/2198","p":1,"ms":200,"items":[["IB","Ток ВВБ","A"],["LIMC","Лимит C — заряд по принятому знаку","kW"],["LIMD","Лимит D — разряд по принятому знаку","kW"],["SDEL","Delta SOC","%"],["SIG","SOC после включения","%"],["SHI","SOC Max","%"],["SLO","SOC Min","%"],["IB_RAW","Ток ВВБ — слово AB","raw"],["C_RAW","Лимит C — исходный байт","raw"],["D_RAW","Лимит D — исходный байт","raw"]]},{"k":"7E2/2174","p":2,"ms":300,"items":[["VL","Вход преобразователя VL","V"],["VH","Выход преобразователя VH","V"],["BCU","Температура преобразователя, верх","C"],["BCL","Температура преобразователя, низ","C"],["GATE","Преобразователь — разрешение ключей по профилю","bit"]]},{"k":"7E2/2168","p":2,"ms":400,"items":[["MG2EX","MG2 · исполненный момент","Nm"],["MG2T","MG2 · запрошенный момент","Nm"],["MG2MODE","Код управления MG2","code"]]},{"k":"7E2/2187","p":4,"ms":2000,"items":[["TB1","Температура ВВБ №1","C"],["TB2","Температура ВВБ №2","C"],["TB3","Температура ВВБ №3","C"],["TBIN","Температура воздуха на входе ВВБ","C"]]},{"k":"7E2/2162","p":2,"ms":400,"items":[["MG2RPM","MG2 · обороты","rpm"],["MG2C","Температура MG2","C"]]},{"k":"7E2/2161","p":2,"ms":600,"items":[["MG1RPM","MG1 · обороты","rpm"],["MG1C","Температура MG1","C"]]},{"k":"7E2/2167","p":2,"ms":600,"items":[["MG1EX","MG1 · исполненный момент","Nm"],["MG1T","MG1 · запрошенный момент","Nm"],["MG1MODE","Код управления MG1","code"]]},{"k":"7E2/2141","p":2,"ms":500,"items":[["SH1","Shift Main · датчик рычага","V"],["SH2","Shift Sub · датчик рычага","V"],["SL1","Select Main · датчик рычага","V"],["SL2","Select Sub · датчик рычага","V"]]},{"k":"7E2/217D","p":3,"ms":1000,"items":[["BOOST","Boost Ratio по профилю","%"],["FREQ","Код частоты преобразователя","code"],["ACW","Потребление кондиционера","W"]]},{"k":"7B0/2158","p":3,"ms":1000,"items":[["REGEN","Согласование рекуперации по профилю","bit"]]},{"k":"7B0/2107","p":3,"ms":750,"items":[["WCP","Датчик давления колёсного цилиндра — сигнал","V"]]},{"k":"7E2/2181","p":4,"ms":3000,"items":[["VB","Напряжение ВВБ","V"],["V01","Напряжение блока №1","V"],["V02","Напряжение блока №2","V"],["V03","Напряжение блока №3","V"],["V04","Напряжение блока №4","V"],["V05","Напряжение блока №5","V"],["V06","Напряжение блока №6","V"],["V07","Напряжение блока №7","V"],["V08","Напряжение блока №8","V"],["V09","Напряжение блока №9","V"],["V10","Напряжение блока №10","V"],["V11","Напряжение блока №11","V"],["V12","Напряжение блока №12","V"],["V13","Напряжение блока №13","V"],["V14","Напряжение блока №14","V"]]}];
+const online=/*ON*/false;
+const mint='#43e0b0',sun='#ffbf69',blue='#6cbafa',iris='#baa4fc',ink='#edf5fc',muted='#8ea4b7';
+const unit={rpm:'об/мин',kmh:'км/ч',kW:'кВт',Nm:'Н·м',V:'В',C:'°C',A:'А',W:'Вт'};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=n=>String(Math.floor(n)).padStart(2,'0'), tm=(s,hrs=true)=>(hrs?pad(s/3600)+':':'')+pad((s/60)%60)+':'+pad(s%60);
+function fmt(v,d=0){return v==null?'—':typeof v==='number'&&isFinite(v)?(Math.abs(v)<.5/10**d?0:v).toFixed(d).replace('.',','):esc(v)}
+function integer(v){return v==null?'—':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function val(k){const a=data.p[k];return a&&data.t-a[1]<=a[2]?a[0]:null}
+function show(k,d=0,u=''){const v=val(k);return fmt(v,d)+(v==null?'':u)}
+function pair(title,v,c=''){return '<span>'+title+'<b class="'+c+'">'+v+'</b></span>'}
+function tile(title,key,v,u,desc,color){return '<div class="box tile" style="--accent:'+color+'"><span>'+title+'<code>'+key+'</code></span><strong class="'+(String(v).length>5?'word':'')+'">'+v+(v==='—'||!u?'':'<i>'+u+'</i>')+'</strong><small>'+desc+'</small></div>'}
+function leg(text,color,dash=false){return '<span class="legend"><i style="--c:'+color+'" class="'+(dash?'dash':'')+'"></i>'+text+'</span>'}
+function heading(name,legend){return '<h2>'+name+'</h2><div class="flex">'+legend+'</div>'}
+function stat(label,value){return '<div class="kstat">'+label+'<b>'+value+'</b></div>'}
+function notice(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout(notice.t);notice.t=setTimeout(()=>$('toast').hidden=true,2100)}
+let packetTime=-1, freshAt=0;
+let data,staging,tab='',secs=60,held=false,ended=false,review=!!archive,playing=false,seek=575.1,prevt=performance.now(),sim=70,simMarks=[],lostLink=false;
+let chartSpecs=[],hover=null,displayed=false;
+
+const noteKeys={'1':'POWER','2':'ECO','3':'Normal','4':'B','5':'D','c':'CLIMATE','i':'VIDEO_SYNC','m':'MARK'};
+const modeName={MARK:'Метка',VIDEO_SYNC:'Привязка видео',CLIMATE:'Климат'};
+function updateTop(){
+ const d=data;
+ $('clock').textContent=tm(d.t);
+ $('badge').textContent=ended?'ЗАВЕРШЕНИЕ':lostLink?'НЕТ СВЯЗИ':review?'ЗАПИСЬ CAN':!online?'ДЕМО':d.kind==='ride'?(d.poll?'ЗАПИСЬ · PID + CAN':'ЗАПИСЬ · ПАУЗА PID'):'ЗАПИСЬ · CAN';
+ $('badge').className='chip '+(lostLink||ended?'dead':review?'pass':!online?'demo':'');
+ const counts=review?pair('Источник','Стоянка · 10:44')+pair('Всего кадров',integer(d.rx)):pair('RX',integer(d.rx))+pair('TX',integer(d.tx));
+ $('status').innerHTML=counts+pair('Поток',integer(d.rate)+' к/с')+pair('ID',d.ids)+
+ (d.kind==='ride'?pair('PID',d.ok+' / '+d.asked,d.stall?'warn':'')+pair('Откл.',d.stall,d.stall?'warn':''):'')+
+ pair('Очередь',d.queue==null?'—':d.queue,d.queue>500?'warn':'')+pair('Потери ПО',d.lost,d.lost?'bad':'')+pair('Ошибки',d.err,d.err?'bad':'');
+ let alert=lostLink?'Нет связи с регистратором. Значения зафиксированы на момент последнего ответа. Проверь окно CMD.':
+ ended?'Запись завершается. Дождись строки Saved в окне CMD.':d.lost?'Есть потери в очереди записи. Проверь session.json после остановки.':d.err?'Есть ошибки обмена. Проверь окно CMD.':d.kind==='ride'&&!d.poll?'Опрос PID приостановлен. Фоновая запись продолжается. Возобновить можно клавишей X в окне CMD.':held?'Экран на паузе. '+(online?'Запись продолжается.':''):'';
+ $('alert').hidden=!alert;$('alert').textContent=alert;
+ const last=d.marks.filter(x=>x[1]==='MARKER').slice(-1)[0];
+ $('recent').textContent=review?'Время от начала сеанса · оценка по CAN':!online?'Демонстрационные данные · без адаптера':last?'Метка  '+tm(last[0])+'   '+last[2]:'Клавиши ставят метки в журнал';
+ $('stop').hidden=!online;
+}
+function drive(){
+ const kw=val('KW'),soc=val('SOC'),ib=val('IB'),rpm=val('RPM');
+ $('tiles').innerHTML=tile('Скорость','SPD',show('SPD'),'км/ч','Педаль  '+show('PED',1,' %'),ink)+
+ tile('Двигатель','RPM',show('RPM'),'об/мин','Цель  '+show('TGT',0,' об/мин'),mint)+
+ tile('Заряд ВВБ','SOC',show('SOC',1),'%','Вход ВВБ  '+show('TBIN',1,' °C'),blue)+
+ tile('Ток ВВБ','IB',show('IB',1),'А','Напряжение  '+show('VB',1,' В'),iris)+
+ tile('Мощность ≈','VL × IB',show('KW',1),'кВт','По входу преобразователя',kw!=null&&kw<0?mint:sun)+
+ tile('Антифриз','ECT',show('ECT'),'°C','Впуск  '+show('IAT',0,' °C')+'   ·   Снаружи  '+show('TEMP',0,' °C'),ink);
+ $('head1').innerHTML=heading('Обороты ДВС',leg('Факт',mint)+leg('Цель',sun,true));
+ $('foot1').innerHTML=pair('Запрос',show('REQ',1,' кВт'))+pair('Момент',show('TRQ',0,' Н·м'))+pair('Нагрузка',show('LOAD',0,' %'))+pair('Бортсеть',show('AUXV',1,' В'));
+ $('head2').innerHTML=heading('Мощность ВВБ · кВт',leg('Оценка',blue)+leg('Заряд',mint,true)+leg('Разряд',sun,true));
+ $('foot2').innerHTML=pair('Лимит C',show('LIMC',1,' кВт'))+pair('Лимит D',show('LIMD',1,' кВт'))+pair('Климат CAN*',show('SET',1,val('SET')==='OFF'?'':' °C'))+pair('Кондиционер',show('ACW',0,' Вт'));
+ const cells=Array.from({length:14},(_,i)=>val('V'+pad(i+1))),all=cells.every(x=>x!=null);
+ const mn=all?Math.min(...cells):null,mx=all?Math.max(...cells):null,delta=all?mx-mn:null;
+ const lo=all?mn-Math.max(.025,delta*.15):0,hi=all?mx+Math.max(.025,delta*.15):1;
+ const bars=cells.map((v,i)=>'<div class="bar '+(all&&mx>mn?(v===mn?'min':v===mx?'max':''):'')+'" title="Блок '+(i+1)+' · '+fmt(v,3)+' В"><small>'+fmt(v,2)+'</small><div><i style="height:'+(all?Math.max(0,100*(v-lo)/(hi-lo)):0)+'%"></i></div><em>'+pad(i+1)+'</em></div>').join('');
+ $('battery').innerHTML='<div class="panelhead"><h2>Блоки ВВБ · В</h2><span class="pill">Δ '+fmt(delta==null?null:delta*1000)+' мВ</span></div>'+
+ '<div class="triple">'+stat('Минимум',all?fmt(mn,3)+' В':'—')+stat('Максимум',all?fmt(mx,3)+' В':'—')+stat('Напряжение ВВБ',show('VB',1,' В'))+'</div>'+
+ '<div class="bars">'+bars+'</div><div class="foot">'+pair('T1',show('TB1',1,' °C'))+pair('T2',show('TB2',1,' °C'))+pair('T3',show('TB3',1,' °C'))+'<small>Шкала авто</small></div>';
+ let m=['Машина','об/мин','Цель, Н·м','Факт, Н·м','°C'].map(x=>'<div>'+x+'</div>').join('');
+ for(const k of ['MG1','MG2'])m+='<div class="'+(k==='MG1'?'blue':'good')+'">'+k+'</div>'+['RPM','T','EX','C'].map(x=>'<div><b>'+show(k+x,x==='T'||x==='EX'?1:0)+'</b></div>').join('');
+ $('motors').innerHTML='<div class="panelhead"><h2>Мотор-генераторы</h2><small>Режим CAN*  <b class="good">'+show('MODE')+' · '+show('GEAR')+'</b></small></div><div class="motor">'+m+'</div><div class="evstat">'+stat('Вход VL',show('VL',1,' В'))+stat('Выход VH',show('VH',1,' В'))+stat('Boost',show('BOOST',1,' %'))+stat('Тормоз¹',show('WCP',2,' В'))+'</div><small>¹ Сигнал датчика · * оценка по пассивным кадрам</small>';
+ chartSpecs=[[[1,'Факт',mint],[2,'Цель',sun,1]],[[3,'Оценка',blue],[5,'Заряд',mint,1],[6,'Разряд',sun,1]]];
+}
+function listen(){
+ let set=val('SET'),raw=val('RAW');
+ $('tiles').innerHTML=tile('Режим*','3BC',show('MODE'),'','По меткам режимов',mint)+
+ tile('Диапазон*','3BC',show('GEAR'),'','Кандидаты P / D / B',blue)+
+ tile('Климат*','382',show('SET',1),set==='OFF'?'':'°C','Заданная температура',sun)+
+ tile('Вентилятор*','381',show('FAN'),'','Код ступени',iris)+
+ tile('Сигнал ДВС','1C4',show('RAW'),'raw',raw==null?'Свежих данных нет':raw===0?'Нулевое значение':'Есть вращение*',mint)+
+ tile('Темп приёма','RX',fmt(data.rate),'к/с',review?'Кадры за секунду':'Входящие CAN-кадры',ink);
+ $('head1').innerHTML=heading('Сигнал ДВС',leg('1C4 · исходное слово',mint));
+ $('foot1').innerHTML='<span>Масштаб в об/мин пока не проверен</span>'+pair('RPM по PID',show('RPM',0,' об/мин'));
+ $('head2').innerHTML=heading('Климат · °C',leg('Уставка',sun));
+ $('foot2').innerHTML='<span>Пропуск линии при OFF и отсутствии данных</span>'+pair('Вентилятор',show('FAN',0));
+ $('obs').innerHTML='<div class="panelhead"><h2>Пассивные наблюдения</h2><small>Prius ZVW30</small></div>'+
+ [['3BC','Режим и диапазон',show('MODE')+' · '+show('GEAR')],['382','Уставка климата',show('SET',1,set==='OFF'?'':' °C')],['381','Код вентилятора',show('FAN')],['1C4','Вращение · raw',show('RAW')]].map(x=>'<div class="line"><span><code>'+x[0]+'</code>　'+x[1]+'</span><b>'+x[2]+'</b></div>').join('')+
+ '<p class="info" style="margin-top:.7rem">* Оценки по одной записи и ручным меткам. Пустое поле означает, что свежего сигнала нет.</p>';
+ $('mcount').textContent='До '+tm(data.t);
+ $('marklist').innerHTML=data.marks.slice(-28).reverse().map(([t,k,n])=>'<div class="line"><code>'+tm(t,false)+'</code><b>'+esc(modeName[n]||n)+'</b><small>'+esc(k==='MARKER'?'Метка':k)+'</small></div>').join('')||'<p class="info">Метки появятся здесь.</p>';
+ chartSpecs=[[[7,'1C4',mint]],[[8,'Уставка',sun,0,1]]];
+}
+function params(){
+ const q=$('findpid').value.toLowerCase().trim();let count=0;
+ const rows=data.groups.map(g=>{
+ const items=g.items.filter(([k,n])=>(g.k+' '+k+' '+n).toLowerCase().includes(q));if(!items.length)return '';
+ count+=items.length;
+ const cls=['waiting','off'].includes(g.status)?'dim':g.status==='ok'?'good':'bad';
+ return '<article class="box"><div class="pidhead"><code class="'+cls+'">'+g.k+'　'+(g.p?'P'+g.p:'OFF')+'</code><small>'+(g.ms?fmt(g.dt)+' / '+g.ms+' мс':'Выключено')+'　'+g.ok+' / '+g.attempts+'</small></div><small class="'+cls+'">'+esc(g.status)+'</small>'+
+ items.map(([k,n,u])=>'<div class="line" title="'+(data.p[k]?fmt(data.t-data.p[k][1],2)+' с с момента обновления':'Нет замера')+'"><code>'+esc(k)+'</code><span class="desc">'+esc(n)+'</span><b>'+show(k,['VB','VL','VH','SOC','IB','PED','ACW','REQ'].includes(k)?1:/^V\d\d$/.test(k)?3:Number.isInteger(val(k))?0:2)+' <small>'+esc(unit[u]||u)+'</small></b></div>').join('')+'</article>';
+ });
+ $('groups').innerHTML=rows.join('')||'<p class="dim">Нет подходящих параметров.</p>';
+ $('params').querySelector('h2').textContent='Параметры · '+count+'　/　медиана по 20 интервалам и цель';
+}
+function raw(){
+ const q=$('findcan').value.trim().toUpperCase().replace(/^0X/,'');
+ let list=data.can.filter(x=>(x[0]+' '+x[1]+' '+x[6]).toUpperCase().includes(q));
+ list.sort((a,b)=>$('sort').value==='0'?parseInt(a[0],16)-parseInt(b[0],16):$('sort').value==='1'?b[2]-a[2]:a[3]-b[3]);
+ $('frames').querySelector('h2').textContent='Фоновые кадры · '+list.length+' из '+data.ids;
+ $('canrows').innerHTML=list.map(([id,hex,hz,age,count,diff,txt])=>'<tr class="'+(age>6.5?'stale':'')+'"><td><code class="blue">'+esc(id)+'</code></td><td><code>'+(hex.match(/../g)||[]).map((b,i)=>'<span class="'+(diff.includes(i)?'diff':'')+'">'+esc(b)+'</span>').join('')+'</code></td><td>'+fmt(hz,1)+'</td><td>'+fmt(age,2)+' с</td><td>'+integer(count)+'</td><td class="dim">'+esc(txt)+'</td></tr>').join('');
+}
+function draw(i){
+ const canv=$('chart'+(i+1)),ctx=canv.getContext('2d'),spec=chartSpecs[i],dpr=window.devicePixelRatio||1;
+ const W=canv.clientWidth,H=canv.clientHeight,fs=parseFloat(getComputedStyle(document.documentElement).fontSize)*.86;
+ if(W<50||H<50)return;
+ if(canv.width!==Math.round(W*dpr)||canv.height!==Math.round(H*dpr)){canv.width=Math.round(W*dpr);canv.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.font=fs+'px "Segoe UI","Open Sans",Arial,sans-serif';
+ const a=data.t-secs,b=data.t,start=fs*3.35,end=W-fs*1.35,top=fs*.72,bot=H-1.6*fs;
+ let hist=data.hist.filter(row=>row[0]>=a&&row[0]<=b),lo=0,hi=2000;
+ const temps=tab==='listen'&&i===1;
+ if(temps){lo=14;hi=32}
+ else if(i===1){lo=-10;hi=10}
+ for(let r of hist)for(let [k]of spec){if(!Number.isFinite(r[k]))continue;hi=Math.max(hi,r[k]);lo=Math.min(lo,r[k])}
+ if(!temps&&i===0)hi=Math.ceil(hi/500)*500;
+ if(!temps&&i===1){hi=Math.ceil(Math.max(hi,-lo)/5)*5;lo=-hi}
+ const x=t=>start+(end-start)*(t-a)/secs,y=v=>bot-(v-lo)/(hi-lo)*(bot-top);
+ ctx.textBaseline='middle';
+ function line(x1,y1,x2,y2,c,wide=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=wide;ctx.stroke()}
+ ctx.fillStyle=muted;
+ let parts=temps?3:4;
+ for(let j=0;j<=parts;j++){
+ const v=lo+j*(hi-lo)/parts;const Y=y(v);line(start,Y,end,Y,v===0?'#47586a':'#263748');
+ ctx.textAlign='right';ctx.fillText(fmt(v,v%1?1:0),start-fs*.56,Y)
+ }
+ let nx=W>490?6:3;
+ for(let j=0;j<=nx;j++){
+ let t=a+j*secs/nx,X=x(t);
+ if(t<0)continue;
+ ctx.textAlign='center';ctx.fillText(j===nx?'0 с':'−'+Math.round(b-t),X,H-.53*fs);
+ line(X,top,X,bot,'#1c2a37')
+ }
+ const marks=data.marks.filter(m=>m[0]>=a&&m[0]<=b);
+ ctx.setLineDash([2,4]);for(let m of marks)line(x(m[0]),top,x(m[0]),bot,'#7f82908a');ctx.setLineDash([]);
+ for(const [k,name,color,dash,step]of spec){
+ let seg=[],last=null;
+ function flush(){
+ if(!seg.length)return;
+ ctx.beginPath();const X0=x(seg[0][0]);ctx.moveTo(X0,y(seg[0][k]));
+ let past=seg[0][k];for(let row of seg){if(step)ctx.lineTo(x(row[0]),y(past));ctx.lineTo(x(row[0]),y(row[k]));past=row[k]}
+ ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=dash?Math.max(1.3,fs*.135):Math.max(1.8,fs*.17);ctx.strokeStyle=color;
+ ctx.setLineDash(dash?[fs*.48,fs*.48]:[]);ctx.stroke();ctx.setLineDash([]);
+ let finish=seg[seg.length-1],xf=x(finish[0]);
+ if(!dash){
+ let baseline=y(temps?lo:0);
+ ctx.lineTo(xf,baseline);ctx.lineTo(X0,baseline);ctx.closePath();
+ const grad=ctx.createLinearGradient(0,top,0,bot);grad.addColorStop(0,color+'40');grad.addColorStop(1,color+'03');ctx.fillStyle=grad;ctx.fill()
+ }
+ if(b-finish[0]<.6){ctx.beginPath();ctx.arc(xf,y(finish[k]),fs*.27,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+ seg=[]
+ }
+ for(const r of hist){if(!Number.isFinite(r[k])||last!=null&&r[0]-last>.72)flush();if(Number.isFinite(r[k]))seg.push(r);last=r[0]}flush()
+ }
+ if(!hist.some(r=>spec.some(([k])=>Number.isFinite(r[k])))){ctx.textAlign='center';ctx.fillStyle=muted;ctx.fillText(temps?'Нет уставки или климат выключен':'Нет свежих отсчётов',W/2,H/2)}
+ if(hover&&hover.i===i&&hist.length){
+ let t=a+Math.max(0,Math.min(1,(hover.x-start)/(end-start)))*secs;
+ let row=hist.reduce((prev,r)=>Math.abs(t-r[0])<Math.abs(t-prev[0])?r:prev);
+ if(Math.abs(row[0]-t)<.6){
+ line(x(row[0]),top,x(row[0]),bot,'#b5cadc');
+ $('tip').innerHTML='<b>'+tm(row[0])+'</b>'+spec.map(([k,n,color])=>'<br><span style="color:'+color+'">'+n+'　'+fmt(row[k],i?1:0)+'</span>').join('');
+ $('tip').hidden=false;$('tip').style.left=Math.min(innerWidth-$('tip').offsetWidth-10,hover.cx+14)+'px';$('tip').style.top=hover.cy+window.scrollY-$('tip').offsetHeight-6+'px'
+ }else $('tip').hidden=true
+ }
+}
+function selectTab(name){
+ tab=name;document.body.classList.toggle('review',review);hover=null;$('tip').hidden=true;
+ document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);x.hidden=(review&&x.dataset.tab!=='listen')||(data.kind==='listen'&&(x.dataset.tab==='ride'||x.dataset.tab==='pid'))});
+ $('reviewBar').hidden=!review;$('dash').hidden=tab==='pid'||tab==='raw';$('driveRight').hidden=tab!=='ride';$('listenRight').hidden=tab!=='listen';
+ $('params').hidden=tab!=='pid';$('frames').hidden=tab!=='raw';$('span').hidden=$('dash').hidden;$('hold').hidden=review;$('hold').textContent=held?'▷ Обновлять':'❚❚ Пауза экрана';
+ $('actions').innerHTML=review?'<small>Метки A в 06:05 и M в 08:33 и 09:34 использованы для привязки видео.</small>':
+ (!online&&archive?'<button class="primary" id="openLog">Запись со стоянки</button>':'')+['1','2','3','4','5','c','i','m'].map(k=>'<button data-mark="'+k+'"><kbd>'+k.toUpperCase()+'</kbd>'+({i:'Видео',c:'Климат',m:'Метка'}[k]||noteKeys[k])+'</button>').join('');
+ if($('openLog'))$('openLog').onclick=()=>switchView(true);render()
+}
+function render(){
+ if(!data)return;
+ updateTop();
+ if(tab==='pid'){params();return}
+ if(tab==='raw'){raw();return}
+ if(tab==='ride')drive();else listen();draw(0);draw(1);
+}
+function apply(frame){
+ if(!frame||ended)return;
+ staging=frame;if(held)return;
+ data=frame;if(!tab)selectTab(data.kind);else render();
+}
+for(let i=0;i<2;i++){
+ let el=$('chart'+(i+1));el.onmousemove=e=>{hover={i,x:e.offsetX,cx:e.clientX,cy:e.clientY};draw(i)};
+ el.onmouseleave=()=>{hover=null;$('tip').hidden=true;if(data&&!$('dash').hidden)draw(i)}
+}
+window.addEventListener('resize',()=>{if(data)render()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(data)selectTab(b.dataset.tab)});
+document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{secs=+b.dataset.sec;document.querySelectorAll('[data-sec]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('hold').onclick=()=>{held=!held;$('hold').textContent=held?'▷ Обновлять':'❚❚ Пауза экрана';if(!held)apply(staging);else updateTop()};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>notice('Для полного экрана нажми F11'));else notice('Для полного экрана нажми F11')};
+$('findpid').oninput=params;$('findcan').oninput=raw;$('sort').onchange=raw;
+async function push(key){
+ if(review||ended||lostLink)return;
+ if(key==='stop'&&!confirm('Завершить запись и сохранить журналы на диске?'))return;
+ if(online){
+  try{const r=await fetch(key,{method:'POST',headers:{'X-Axis':'16'}});if(!r.ok)throw Error();
+  if(key==='stop'){ended=true;updateTop();return}}
+  catch{notice('Нет подтверждения от регистратора');return}
+ }else if(key!=='stop'){simMarks.push([sim,'MARKER',noteKeys[key]])}
+ notice((online?'Метка передана · ':'Демо · ')+(noteKeys[key]||key.toUpperCase()))
+}
+$('actions').onclick=e=>{const b=e.target.closest('[data-mark]');if(b)push(b.dataset.mark)};
+$('stop').onclick=()=>push('stop');
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||review||!data)return;
+ const key=e.code.replace(/^(Key|Digit)/,'').toLowerCase();
+ if(Object.prototype.hasOwnProperty.call(noteKeys,key))push(key);
+ if(key==='q'&&online)push('stop');
+});
+async function fetchLive(){
+ if(ended)return;
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),2400);
+ try{
+  const response=await fetch('live',{cache:'no-store',signal:ctrl.signal});if(!response.ok)throw Error();
+  const packet=await response.json();
+  if(packet&&packet.t!==packetTime){packetTime=packet.t; freshAt=performance.now()}
+  lostLink=!!packet&&performance.now()-freshAt>2800;
+  if(packet)apply(packet);if(held&&data)updateTop();
+ }catch(e){if(!ended){lostLink=true;if(data)updateTop();else{$('alert').hidden=false;$('alert').textContent='Нет связи с программой. Проверь окно CMD.'}}}
+ finally{clearTimeout(timeout);if(!ended)setTimeout(fetchLive,218)}
+}
+function model(t){
+ let x=Math.sin(t*.177),y=Math.cos(t*.386),z=Math.sin(t*.072),ped=Math.max(0,20+21*x+8*y),v=228+2*x;
+ let rpm=Math.max(0,1520+533*x-145*y+116*Math.sin(t*.8));
+ if(ped<3)rpm=0;
+ let i=7+30*x+14*y,kw=v*i/1000;
+ return [t,rpm,ped<4?0:Math.round((1510+545*x-158*y)/25)*25,kw,i,-17-.5*z,24+z,null,21.5,4,974+Math.round(y*24)]
+}
+function demo(t){
+ let r=model(t),h=[],x=Math.sin(t*.177),y=Math.cos(t*.386),z=Math.sin(t*.072);
+ for(let i=600;i>=0;i--)if(t-.2*i>=0)h.push(model(t-.2*i));
+ let obj={SPD:64+x*17-y*3,RPM:r[1],TGT:r[2],SOC:56.2+1.6*z,IB:r[4],ECT:84+z*2,PED:Math.max(0,20+21*x+8*y),KW:r[3],LIMC:r[5],LIMD:r[6],VL:228+2*x,VH:386+80*x,REQ:r[1]?15+9*x:0,TRQ:r[1]?91+13*x:0,LOAD:51+x*12,TB1:19.2+z,TB2:20.4+z,TB3:19.8+z,TBIN:15.7+z,MG1RPM:-985+1300*x,MG1T:-22+8*x,MG1EX:-21.7+8*x,MG1C:43,MG2RPM:3107+x*510,MG2T:28*x+14*y,MG2EX:28*x+13*y,MG2C:48,BOOST:43+x*4,ACW:450,TEMP:-13,IAT:8,AUXV:14.3,WCP:.83,MODE:'Normal',GEAR:'D?',SET:21.5,FAN:4,BCU:32,BCL:31,VB:0};
+ for(let j=1;j<=14;j++){let v=16.18+.043*Math.sin(j*2.7)+.035*y+.012*Math.sin(j*.8+t*.3);obj['V'+pad(j)]=v;obj.VB+=v}
+ let p={};for(const k in obj)p[k]=[obj[k],t,2];
+ let groups=config.map(g=>Object.assign({},g,{ok:Math.floor(1000*t/g.ms),attempts:Math.floor(1000*t/g.ms),dt:g.ms+4,status:'ok'}));
+ let can=[['TEST 01','0A0054F80925DC41',42,.03,Math.floor(t*42),[3,4],'Демонстрационная строка'],['TEST 02','09CC104CA50335FA',80,.01,Math.floor(t*80),[1,6],'Демонстрационная строка']];
+ return {kind:'ride',p,hist:h,marks:simMarks,t,groups,can,rx:Math.floor(t*978),tx:Math.floor(t*54),rate:r[10],queue:0,lost:0,err:0,stall:0,poll:true,ids:can.length,ok:Math.floor(t*31),asked:Math.floor(t*31)+1}
+}
+function record(t){
+ let idx=Math.min(archive.hist.length-1,Math.floor(t*5)),hist=archive.hist.slice(Math.max(0,idx-601),idx+1),row=hist[hist.length-1],p={};
+ ['RAW','SET','FAN','MODE','GEAR'].forEach((key,i)=>p[key]=[row[[7,8,9,11,12][i]],row[0],.4]);
+ return {kind:'listen',p,hist,t,marks:archive.marks.filter(m=>m[0]<=t),can:[],groups:[],rate:row[10],rx:archive.rx,tx:0,bg:archive.rx,ids:archive.ids,queue:null,lost:archive.lost,err:0,stall:0,poll:false};
+}
+function switchView(flag){review=flag;held=false;playing=false;tab='';$('play').textContent='▷ Пуск';apply(review?record(seek):demo(sim))}
+$('goDemo').onclick=()=>switchView(false);
+$('play').onclick=()=>{playing=!playing;if(playing&&seek>=644.2)seek=0;$('play').textContent=playing?'❚❚ Стоп':'▷ Пуск'};
+$('jump').onchange=()=>{if(!$('jump').value)return;seek=+$('jump').value;$('seek').value=seek;$('jump').value='';apply(record(seek))};
+$('seek').oninput=()=>{seek=+$('seek').value;apply(record(seek))};
+function tick(){
+ let now=performance.now(),dt=Math.min(.65,(now-prevt)/1000);prevt=now;
+ if(review){
+  if(playing){seek=Math.min(644.2,seek+dt);$('seek').value=seek;if(seek>=644.2){playing=false;$('play').textContent='▷ Пуск'}}
+  if(playing||!data||seek===644.2)apply(record(seek))
+ }else{sim+=dt;apply(demo(sim))}
+}
+if(online)fetchLive();else{tick();setInterval(tick,250)}
+</script></body></html>
