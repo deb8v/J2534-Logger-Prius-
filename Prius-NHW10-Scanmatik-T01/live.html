@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Axis NHW10 · K-Line</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:2300px;background:#0a101a;color:#ecf0fb;font:clamp(15px,1.08vw,24px)/1.45 'Segoe UI',Arial,sans-serif;padding:2vw 3vw}header,section,footer{display:flex;align-items:center;gap:1em;flex-wrap:wrap}strong{font-size:1.55em;letter-spacing:-.04em}em{color:#61e5c4;font-style:normal}small,span{color:#98adc8}button{font:inherit;background:#182536;border:1px solid #344661;color:#d4e4f8;border-radius:.45em;padding:.54em .95em;cursor:pointer}button:hover{border-color:#6bcfb3}button:disabled{opacity:.5}#stop{background:#462735;color:#ffafbb;border-color:#774258}.fill{flex:1}#status{margin-top:1.45em;background:#1a222f;padding:1em;border-left:4px solid #ffbd73;gap:1.45em}#status.live{border-color:#61e5c4;background:#112829}#phase{color:#ffca84}.live #phase{color:#62e8c4}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5em),1fr));gap:.8em;margin:1.25em 0}article,aside{border:1px solid #28364d;background:#131d2b;padding:1em;border-radius:.65em;min-width:0}article div{display:flex;gap:.7em;justify-content:space-between}article b{display:block;color:#61e5c4;font:600 2.4em/1.35 Consolas,monospace;overflow-wrap:anywhere;letter-spacing:-.045em;margin:.2em 0}.stale b{color:#8694ac}.raw b{font-size:1.35em;color:#a6cafe;word-break:normal}aside{font:1em/1.6 Consolas,monospace;color:#adc4e2}#bytes{overflow-wrap:anywhere;white-space:pre-wrap}footer{margin:1.25em 0}#demo{background:#ffcc7c;color:#121620;padding:.35em .6em;border-radius:.35em}#hint{font-size:.92em}#last{font-variant-numeric:tabular-nums}p{color:#a5b8d0}
+</style></head>
+<body><header><strong>Axis <em>NHW10</em></strong><span>SM3 &nbsp; / &nbsp; K-Line</span><b id="profile"></b><b id="demo" hidden>ДЕМО</b><div class="fill"></div><button id="full">На весь экран</button><button id="stop">Завершить запись</button></header>
+<section id="status"><b id="phase">Запуск</b><div class="fill"></div><span>Время &nbsp;<b id="time">—</b></span><span>Ответы &nbsp;<b id="ok">0</b></span><span>Пропуски / отказы &nbsp;<b id="fail">0</b></span><span id="last"></span></section>
+<p id="source"></p><main id="cards"></main><aside><small>ПОСЛЕДНИЙ ОТВЕТ</small><br><span id="bytes">Ожидание данных</span></aside>
+<footer><span>Метка</span><button data-m="M1">1 · Старт</button><button data-m="M2">2 · Разгон</button><button data-m="M3">3 · Накат</button><button data-m="M4">4 · Торможение</button><span id="mark"></span></footer>
+<p id="hint">Проверь поток на стоянке. Закрытие вкладки оставляет запись включённой. Остановка по Q в консоли. В движении метки ставит пассажир.</p>
+<small id="path"></small>
+<script>
+const $=id=>document.getElementById(id),put=(k,v)=>$(k).textContent=v;let stopping=false,miss=0;
+function show(d){
+ for(const k of ['profile','phase','ok','fail','source'])put(k,d[k]);
+ $('demo').hidden=!d.demo;
+ let age=d.last===null?null:(d.now-d.last)/1000;
+ $('status').className=d.ready&&age!==null&&age<3?'live':'';
+ if(d.ready&&age>=3)put('phase','Нет свежих данных');
+ put('time',Math.floor(d.now/60000)+':'+String(Math.floor(d.now/1000)%60).padStart(2,'0'));
+ put('mark','Всего '+d.mark);put('last',age===null?'':age.toFixed(1)+' с назад');
+ put('path',d.title);put('bytes',d.last_raw||'Ожидание данных');
+ for(const [q,[label,unit,val,at,dt]] of Object.entries(d.valid)){
+ let el=$('k'+q);
+ if(!el){el=document.createElement('article');el.id='k'+q;el.innerHTML='<div><strong></strong><small></small></div><b></b><div><span></span><small></small></div>';$('cards').append(el)}
+ let stale=d.now-at>Math.max(3000,dt*2.7)||d.ready&&!d.active.includes(q);
+ el.className=(stale?'stale ':'')+(unit==='RAW'?'raw':'');
+ el.querySelector('strong').textContent=label;
+ el.querySelector('small').textContent=q;
+ el.querySelector('b').textContent=typeof val==='number'?String(+val.toFixed(unit==='отнош.'?4:2)):val;
+ el.querySelector('span').textContent=unit;el.querySelector('div:last-child small').textContent=(stale?'старое · ':'')+((d.now-at)/1000).toFixed(1)+' с';
+ }
+}
+async function tick(){
+ try{let res=await fetch('live',{cache:'no-store'});show(await res.json());miss=0}
+ catch(e){if(++miss>3){put('phase',stopping?'Проверь Saved в консоли':'Связь с программой прервана · проверь консоль');$('status').className='';document.querySelectorAll('article').forEach(e=>e.classList.add('stale'));return}}
+ setTimeout(tick,400)
+}
+async function cmd(k){let r=await fetch(k,{method:'POST',headers:{'X-Axis':'local'}});if(!r.ok)throw Error()}
+$('stop').onclick=async()=>{if(confirm('Остановить запись и собрать ZIP?')){try{await cmd('stop');stopping=true;put('phase','Остановка…')}catch(e){put('phase','Остановка по Q в консоли')}}};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>cmd(b.dataset.m).catch(()=>put('mark','Нет связи')));
+if(location.protocol==='file:')put('phase','Запусти CMD из папки логгера');else tick()
+</script></body></html>
